@@ -25,10 +25,12 @@ public class TicketController {
     public List<Ticket> list(
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String priority,
-            @RequestParam(required = false) String keyword) {
-        return service.search(status, priority, keyword);
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String catCode,
+            @RequestParam(required = false) String department) {
+        return service.search(status, priority, keyword, catCode, department);
     }
-
+    
     @GetMapping("/{code}")
     public Ticket detail(@PathVariable String code) {
         return service.findByCode(code);
