@@ -24,8 +24,9 @@ public class TicketAssigneeController {
     @GetMapping
     public List<TicketAssignee> list(
             @RequestParam(required = false) String ticketCode,
-            @RequestParam(required = false) String userId) {
-        return service.search(ticketCode, userId);
+            @RequestParam(required = false) String userId,
+            @RequestParam(required = false) String role) {
+        return service.search(ticketCode, userId, role);
     }
 
     @GetMapping("/{code}")
