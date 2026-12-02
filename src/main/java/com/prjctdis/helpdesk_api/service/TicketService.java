@@ -40,7 +40,7 @@ public class TicketService {
         return repo.save(existing);
     }
 
-    public List<Ticket> search(String status, String priority, String keyword) {
+    public List<Ticket> search(String status, String priority, String keyword, String catCode, String department) {
         if (status != null && !status.isBlank() && priority != null && !priority.isBlank()) {
             return repo.findByStatusIgnoreCaseAndPriorityIgnoreCase(status, priority);
         }
@@ -49,6 +49,12 @@ public class TicketService {
         }
         if (priority != null && !priority.isBlank()) {
             return repo.findByPriorityIgnoreCase(priority);
+        }
+        if (catCode != null && !catCode.isBlank()) {
+            return repo.findByCatCodeIgnoreCase(catCode);
+        }
+        if (department != null && !department.isBlank()) {
+            return repo.findByDepartmentIgnoreCase(department);
         }
         if (keyword != null && !keyword.isBlank()) {
             return repo.findBySubjectContainingIgnoreCase(keyword);
