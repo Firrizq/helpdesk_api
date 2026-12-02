@@ -37,7 +37,7 @@ public class TicketAssigneeService {
         return repo.save(existing);
     }
 
-    public List<TicketAssignee> search(String ticketCode, String userId) {
+    public List<TicketAssignee> search(String ticketCode, String userId, String role) {
         if (ticketCode != null && !ticketCode.isBlank() && userId != null && !userId.isBlank()) {
             return repo.findByTicketCodeAndUserId(ticketCode, userId);
         }
@@ -46,6 +46,9 @@ public class TicketAssigneeService {
         }
         if (userId != null && !userId.isBlank()) {
             return repo.findByUserId(userId);
+        }
+        if (role != null && !role.isBlank()) {
+            return repo.findByAssignedRoleIgnoreCase(role);
         }
         return repo.findAll();
     }
