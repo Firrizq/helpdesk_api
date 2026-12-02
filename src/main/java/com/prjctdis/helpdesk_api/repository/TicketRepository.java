@@ -13,4 +13,8 @@ public interface TicketRepository extends JpaRepository<Ticket, String> {
     List<Ticket> findBySubjectContainingIgnoreCase(String keyword);
 
     List<Ticket> findByStatusIgnoreCaseAndPriorityIgnoreCase(String status, String priority);
+
+    List<Ticket> findByCatCodeIgnoreCase(String catCode);
+
+    List<Ticket> findByDepartmentIgnoreCase(String department);
 }
