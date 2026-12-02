@@ -11,4 +11,6 @@ public interface TicketAssigneeRepository extends JpaRepository<TicketAssignee, 
     List<TicketAssignee> findByUserId(String userId);
 
     List<TicketAssignee> findByTicketCodeAndUserId(String ticketCode, String userId);
+
+    List<TicketAssignee> findByAssignedRoleIgnoreCase(String assignedRole);
 }
